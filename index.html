@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Yunus Samet Devriyede</title>
+<meta name="claude:search" content="Türkçe 3D motosiklet devriye oyunu. Oyuncu kırmızı siyah montlu bir motorlu polisle şehirde gezer, telsiz anonslarını dinler, kaçanları kovalar, trafik çevirmesinde evrak kontrol eder ve komik ihbarları çözer. Telefonda parmakla, bilgisayarda klavyeyle oynanır.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#d9152b;--ink:#fff;--coal:#14161b;--coal2:#23262e;--blue:#2f7bff;--gold:#ffc83d;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8ec9ee;color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;
+touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,b,button,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800}
+button{font-size:21px;border:0;border-radius:12px;min-height:50px;padding:8px 20px;color:#fff;background:var(--red);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.alt{background:#3b404c}[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#skor{position:absolute;left:12px;top:calc(var(--t) + 12px);display:flex;gap:9px;align-items:center;background:#14161bd9;border-radius:14px;padding:5px 14px 5px 5px}
+#skor svg{width:50px;height:50px;border-radius:10px;background:#5c84a8}
+#puan{font-size:27px;line-height:1}#rutbe{font-size:13px;line-height:1.2;color:#d6dbe6}
+#map{position:absolute;right:12px;top:calc(var(--t) + 12px);width:104px;height:104px;border-radius:50%;border:3px solid #14161b}
+#gorev{position:absolute;left:12px;top:calc(var(--t) + 82px);max-width:calc(100% - 140px);background:var(--red);border-radius:10px;padding:6px 12px;line-height:1.2}
+#gorev b{font-size:20px;display:block}#gorev span{font-size:15px}
+#telsiz{position:absolute;left:12px;right:12px;top:calc(var(--t) + 126px);max-width:520px;margin:auto;background:#14161bf2;border-radius:16px;padding:12px 14px 14px;border-bottom:5px solid var(--red)}
+#telsiz header{display:flex;gap:10px;align-items:center;font:800 19px "Barlow Condensed",sans-serif}
+#telsiz header i{width:12px;height:12px;border-radius:50%;background:#ff3a4e;animation:yan .7s infinite alternate}
+@keyframes yan{to{opacity:.2}}
+#telsiz p{margin:7px 0 11px;min-height:66px;font-size:17px}#telsiz button{width:100%}
+#halka{position:absolute;left:50%;top:39%;width:92px;height:92px;margin:-46px;transform-origin:center}
+#uyari{position:absolute;left:12px;right:12px;top:31%;text-align:center;font:800 27px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000a;transition:opacity .25s}
+#btns{position:absolute;right:14px;bottom:calc(var(--b) + 22px);display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+#btns button{width:82px;height:82px;border-radius:50%;padding:0;font-size:20px;background:#14161bd9;border:3px solid #ffffff55}
+#btns #siren.on{background:var(--blue);border-color:#fff}
+#btns #ses{width:54px;height:54px;min-height:0;font-size:15px}
+#joy{position:absolute;width:132px;height:132px;margin:-66px;border-radius:50%;background:#14161b55;border:3px solid #ffffff66;left:92px;bottom:calc(var(--b) + 24px)}
+#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff}
+#joy{margin:0}#joy{left:24px}
+#hiz{position:absolute;left:50%;bottom:calc(var(--b) + 20px);transform:translateX(-50%);text-align:center;font-size:36px;line-height:.9;text-shadow:0 2px 6px #000a}#hiz small{display:block;font-size:14px}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 24px);background:linear-gradient(#0a142490,#0000 26%,#0000 70%,#0a0c12e0 86%);text-align:center;align-items:center}
+#menu h1{margin:0;font-size:clamp(52px,16vw,92px);line-height:.86;text-shadow:0 4px 0 #0006}
+#menu p{margin:0 0 14px;max-width:420px;font-size:16px}#menu button{width:min(100%,380px);font-size:27px;min-height:64px}
+#perde{position:fixed;inset:0;background:#080a0fb8;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--t) + 10px) 10px calc(var(--b) + 10px)}
+#kart{width:100%;max-width:520px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--coal);border-radius:20px;padding:18px;border-top:6px solid var(--red)}
+@media(min-width:700px){#perde{align-items:center}#telsiz{top:20px}}
+#kart h2{margin:0 0 8px;font-size:31px;line-height:1}#kart p{margin:0 0 14px;font-size:17px}
+#kart button{width:100%;margin-top:9px;text-align:left;font-size:20px;line-height:1.15}#kart button.go{text-align:center}
+.arti{color:var(--gold);font:800 32px "Barlow Condensed",sans-serif}
+.sofor{display:flex;gap:12px;align-items:stretch}.sofor svg{width:116px;flex:none;border-radius:12px;background:#9fb6c9}
+.sofor blockquote{margin:0;background:#fff;color:#16181d;border-radius:12px;padding:10px 12px;flex:1;font-size:16px;display:flex;align-items:center}
+dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;background:var(--coal2);border-radius:12px;padding:9px 13px;font-size:16px}
+dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}
+.bilgi{display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#fff;color:#111;border-radius:9px;padding:5px 11px;font-weight:700}
+.sure{height:7px;background:#3b404c;border-radius:9px;margin:9px 0;overflow:hidden}.sure i{display:block;height:100%;background:var(--gold)}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kart .uc button{text-align:center;padding:8px 4px;margin:0;min-height:62px;font-size:19px}
+.son{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}.son div{background:var(--coal2);border-radius:12px;padding:8px 4px;font-size:14px}.son b{display:block;font-size:30px;line-height:1.1}
+.poz{display:flex;gap:14px;align-items:center;margin-bottom:12px}.poz svg{width:104px;flex:none;border-radius:14px;background:#5c84a8}
+@media(max-height:480px){#telsiz{top:8px;max-width:440px}#telsiz p{min-height:0}#gorev{max-width:300px}#menu h1{font-size:54px}#menu p{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="skor"><span id="yuz"></span><div><div id="puan" class="num">0</div><div id="rutbe"></div></div></div>
+  <canvas id="map" width="208" height="208"></canvas>
+  <div id="gorev" hidden><b></b><span></span></div>
+  <svg id="halka" viewBox="0 0 100 100" hidden><circle cx="50" cy="50" r="42" fill="none" stroke="#0008" stroke-width="13"/><circle id="dolu" cx="50" cy="50" r="42" fill="none" stroke="#ffc83d" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>
+  <div id="uyari"></div>
+  <div id="joy"><i></i></div>
+  <div id="hiz" class="num"><span>0</span><small>km/s</small></div>
+  <div id="btns"><button id="ses">Ses açık</button><button id="korna">Korna</button><button id="siren">Siren</button></div>
+  <section id="telsiz" hidden><header><i></i><span>Merkezden anons</span></header><p></p><button>Anlaşıldı, gidiyorum</button></section>
+</div>
+<div id="menu"><h1>Yunus<br><span id="ad">Samet</span></h1><div><p>Şehir sana emanet. Telsizi dinle, kaçanı yakala, çevirmede bahanelere kanma.</p><button id="basla">Vardiyaya başla</button></div></div>
+<div id="perde" hidden><div id="kart"></div></div>
+<script src="three.min.js"></script>
+<script src="metinler.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>

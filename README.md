@@ -1,0 +1,10 @@
+# Yunus Samet Devriyede
+
+Telefonda ve bilgisayarda tarayıcıdan oynanan 3D motosiklet devriye oyunu. Aile içi hediye, resmi bir kurumla ilgisi yok.
+
+- Telefon: ekranı sürükleyerek sür, sağdaki düğmelerle siren ve korna
+- Bilgisayar: ok tuşları ya da WASD, E siren, H korna, Enter anonsu onayla
+- Anons ve espriler: `metinler.js`
+- Oyunun kendisi: `oyun.js` (derleme yok, `index.html` açılınca çalışır)
+
+3D için [three.js](https://threejs.org) (MIT) kullanıldı.
