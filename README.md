@@ -1,6 +1,6 @@
 # Yunus Samet Devriyede
 
-Telefonda ve bilgisayarda tarayıcıdan oynanan 3D motosiklet devriye oyunu. Aile içi hediye, resmi bir kurumla ilgisi yok.
+Telefonda ve bilgisayarda tarayıcıdan oynanan 3D motosiklet devriye oyunu. Elazığ'dan esinlendi: Harput Kalesi, Hazar Gölü, Gazi Caddesi. Aile içi hediye, resmi bir kurumla ilgisi yok.
 
 - Telefon: ekranı sürükleyerek sür, sağdaki düğmelerle siren ve korna
 - Bilgisayar: ok tuşları ya da WASD, E siren, H korna, Enter anonsu onayla

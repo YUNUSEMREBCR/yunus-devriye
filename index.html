@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Yunus Samet Devriyede</title>
-<meta name="claude:search" content="Türkçe 3D motosiklet devriye oyunu. Oyuncu kırmızı siyah montlu bir motorlu polisle şehirde gezer, telsiz anonslarını dinler, kaçanları kovalar, trafik çevirmesinde evrak kontrol eder ve komik ihbarları çözer. Telefonda parmakla, bilgisayarda klavyeyle oynanır.">
+<meta name="claude:search" content="Türkçe 3D motosiklet devriye oyunu. Oyuncu kırmızı siyah montlu bir motorlu polisle Elazığ'dan esinlenen bir şehirde gezer, telsiz anonslarını dinler, kaçanları kovalar, trafik çevirmesinde evrak kontrol eder ve komik ihbarları çözer. Telefonda parmakla, bilgisayarda klavyeyle oynanır.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
 <style>
 :root{color-scheme:dark;--red:#d9152b;--ink:#fff;--coal:#14161b;--coal2:#23262e;--blue:#2f7bff;--gold:#ffc83d;
@@ -22,9 +22,10 @@ button.alt{background:#3b404c}[hidden]{display:none!important}
 #skor svg{width:50px;height:50px;border-radius:10px;background:#5c84a8}
 #puan{font-size:27px;line-height:1}#rutbe{font-size:13px;line-height:1.2;color:#d6dbe6}
 #map{position:absolute;right:12px;top:calc(var(--t) + 12px);width:104px;height:104px;border-radius:50%;border:3px solid #14161b}
+#yer{position:absolute;right:12px;top:calc(var(--t) + 120px);width:104px;text-align:center;font:800 16px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 1px 3px #000}
 #gorev{position:absolute;left:12px;top:calc(var(--t) + 82px);max-width:calc(100% - 140px);background:var(--red);border-radius:10px;padding:6px 12px;line-height:1.2}
 #gorev b{font-size:20px;display:block}#gorev span{font-size:15px}
-#telsiz{position:absolute;left:12px;right:12px;top:calc(var(--t) + 126px);max-width:520px;margin:auto;background:#14161bf2;border-radius:16px;padding:12px 14px 14px;border-bottom:5px solid var(--red)}
+#telsiz{position:absolute;left:12px;right:12px;top:calc(var(--t) + 160px);max-width:520px;margin:auto;background:#14161bf2;border-radius:16px;padding:12px 14px 14px;border-bottom:5px solid var(--red)}
 #telsiz header{display:flex;gap:10px;align-items:center;font:800 19px "Barlow Condensed",sans-serif}
 #telsiz header i{width:12px;height:12px;border-radius:50%;background:#ff3a4e;animation:yan .7s infinite alternate}
 @keyframes yan{to{opacity:.2}}
@@ -66,6 +67,7 @@ dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}
 <div id="hud" hidden>
   <div id="skor"><span id="yuz"></span><div><div id="puan" class="num">0</div><div id="rutbe"></div></div></div>
   <canvas id="map" width="208" height="208"></canvas>
+  <div id="yer"></div>
   <div id="gorev" hidden><b></b><span></span></div>
   <svg id="halka" viewBox="0 0 100 100" hidden><circle cx="50" cy="50" r="42" fill="none" stroke="#0008" stroke-width="13"/><circle id="dolu" cx="50" cy="50" r="42" fill="none" stroke="#ffc83d" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>
   <div id="uyari"></div>
@@ -74,10 +76,10 @@ dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}
   <div id="btns"><button id="ses">Ses açık</button><button id="korna">Korna</button><button id="siren">Siren</button></div>
   <section id="telsiz" hidden><header><i></i><span>Merkezden anons</span></header><p></p><button>Anlaşıldı, gidiyorum</button></section>
 </div>
-<div id="menu"><h1>Yunus<br><span id="ad">Samet</span></h1><div><p>Şehir sana emanet. Telsizi dinle, kaçanı yakala, çevirmede bahanelere kanma.</p><button id="basla">Vardiyaya başla</button></div></div>
+<div id="menu"><h1>Yunus<br><span id="ad">Samet</span></h1><div><p>Elazığ sana emanet gakgoş. Telsizi dinle, kaçanı yakala, çevirmede bahanelere kanma.</p><button id="basla">Vardiyaya başla</button></div></div>
 <div id="perde" hidden><div id="kart"></div></div>
 <script src="three.min.js"></script>
-<script src="metinler.js"></script>
-<script src="oyun.js"></script>
+<script src="metinler.js?v=2"></script>
+<script src="oyun.js?v=2"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ let oran = Math.min(devicePixelRatio || 1, 2);
 ren.shadowMap.enabled = true;
 ren.shadowMap.type = THREE.PCFSoftShadowMap;
 const sahne = new THREE.Scene();
-sahne.fog = new THREE.Fog(0x9fd0ee, 90, 330);
+sahne.fog = new THREE.Fog(0x9fd0ee, 130, 520);
 const kam = new THREE.PerspectiveCamera(60, 1, 0.2, 900);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.62);
 const gunes = new THREE.DirectionalLight(0xfff0d8, 0.62);
@@ -101,8 +101,8 @@ const binaDoku = pencere(false), binaGece = pencere(true);
 for (const t of [binaDoku, binaGece]) t.wrapS = t.wrapT = THREE.RepeatWrapping;
 const BINA = new THREE.MeshLambertMaterial({ vertexColors: true, map: binaDoku, emissive: 0xffffff, emissiveMap: binaGece, emissiveIntensity: 0 });
 
-const TABELA = [['KARDEŞLER DÖNER', '#c8202c', '#fff'], ['ÇAY OCAĞI', '#0f6b4f', '#ffe9a8'], ['BERBER RIZA', '#1d4fa3', '#fff'], ['HALK FIRINI', '#e08a1e', '#3a1c00'],
-  ['BAKLAVACI', '#f3c614', '#5b1c00'], ['CEPÇİ TEKİN', '#1b2a6b', '#ffd21f'], ['MANAV NECATİ', '#3d8b2f', '#fff'], ['TOST 7/24', '#20242e', '#ff5c43']];
+const TABELA = [['HARPUT KÖFTECİSİ', '#c8202c', '#fff'], ['ÇAYDA ÇIRA ÇAY EVİ', '#0f6b4f', '#ffe9a8'], ['BERBER GAKGOŞ', '#1d4fa3', '#fff'], ['PEYNİRLİ EKMEK FIRINI', '#e08a1e', '#3a1c00'],
+  ['ORCİKÇİ', '#f3c614', '#5b1c00'], ['CEPÇİ TEKİN', '#1b2a6b', '#ffd21f'], ['MANAV NECATİ', '#3d8b2f', '#fff'], ['HAZAR BALIK', '#20242e', '#6fd0ff']];
 const dukkanDoku = tuval(1024, 1024, g => TABELA.forEach(([ad, bg, fg], i) => {
   const x = i % 2 * 512, y = (i >> 1) * 256;
   g.fillStyle = '#d8d4cb'; g.fillRect(x, y, 512, 256);
@@ -114,6 +114,15 @@ const dukkanDoku = tuval(1024, 1024, g => TABELA.forEach(([ad, bg, fg], i) => {
 }));
 const DUKKAN = new THREE.MeshLambertMaterial({ vertexColors: true, map: dukkanDoku, emissive: 0xffffff, emissiveMap: dukkanDoku, emissiveIntensity: 0 });
 
+const levhaDoku = tuval(512, 512, g => [['HARPUT  ↑', '#7a4a1e'], ['HAZAR GÖLÜ  ↑', '#7a4a1e'], ['GAZİ CADDESİ', '#1450a8'], ['ELAZIĞ', '#1450a8']].forEach(([t, r], i) => {
+  g.fillStyle = '#fff'; g.fillRect(0, i * 128, 512, 128); g.fillStyle = r; g.fillRect(7, i * 128 + 7, 498, 114);
+  g.fillStyle = '#fff'; g.font = '800 76px "Barlow Condensed",Impact,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 256, i * 128 + 67, 470);
+}));
+const LEVHA = new THREE.MeshLambertMaterial({ vertexColors: true, map: levhaDoku, emissive: 0xffffff, emissiveMap: levhaDoku, emissiveIntensity: .12 }), levhalar = new Kume();
+function levha(no, x, z, yon, w = 4) { // yon: levhanın baktığı z yönü
+  const h = w / 4; for (const t of [-1, 1]) sehir.cubuk(0x9aa0a6, [x + t * w * .32, 0, z - yon * .06], [x + t * w * .32, 2.8 + h, z - yon * .06], .05);
+  sehir.kutu(0x9aa0a6, x, 2.8 + h / 2, z - yon * .04, w, h, .05); levhalar.duvar(0xffffff, x, 2.8, z, 0, yon, w, h, .002, 1 - (no + 1) / 4 + .002, .998, 1 - no / 4 - .002);
+}
 const zemin = new Kume(), sehir = new Kume(), binalar = new Kume(), dukkanlar = new Kume(), suslu = new Kume();
 const RENK = [0xe9d8b8, 0xd9b48f, 0xf0e6d6, 0xc9836b, 0xe6c27c, 0xb9cbd0, 0xdcdfe0, 0xd2a59a, 0xa9c0a6];
 const harita = tuval(420, 420, () => 0).image, hg = harita.getContext('2d');
@@ -210,8 +219,24 @@ function sehirKur() {
       }
     }
   }
+  // levhalar: kuzey Harput, güney Hazar Gölü, ortadaki yol Gazi Caddesi
+  for (const i of [1, 3, 5]) for (const j of [2, 5]) levha(0, dugum(i) + 9.4, dugum(j) + 12, 1);
+  for (const i of [2, 3, 4]) for (const j of [1, 4]) levha(1, dugum(i) - 9.4, dugum(j) - 12, -1);
+  for (const j of [1, 3, 5]) levha(2, dugum(3) - 9, dugum(j) + 12, 1, 3.4);
+  levha(3, dugum(0) + 9.4, dugum(2) + 12, 1, 5);
+  // Harput: tepe, kale surları ve eğri minare
+  { const hz = -SINIR - 175, T = 0xb8976a, Y = 47;
+    sehir.ekle(new THREE.CylinderGeometry(52, 96, 34, 18, 1), 0x9c9160, 0, 13, hz, 0, .2, 0, 1.15, 1, .8).ekle(new THREE.CylinderGeometry(42, 56, 18, 13, 1), 0xa8936a, 0, 38, hz, 0, .5, 0, 1.15, 1, .7);
+    const K = 9, kose = Array.from({ length: K }, (_, k) => [Math.cos(k / K * 6.283) * 40, hz + Math.sin(k / K * 6.283) * 21]);
+    kose.forEach(([x, z], k) => { const [x2, z2] = kose[(k + 1) % K], L = Math.hypot(x2 - x, z2 - z), a = Math.atan2(x2 - x, z2 - z);
+      sehir.kutu(T, (x + x2) / 2, Y + 4, (z + z2) / 2, 2, 10, L, a).ekle(new THREE.CylinderGeometry(4, 4.8, 16, 8), k % 2 ? T : 0xa98a5f, x, Y + 6, z);
+      for (let m = 0; m < 6; m++) { const t = (m + .5) / 6; sehir.kutu(T, lerp(x, x2, t), Y + 9.8, lerp(z, z2, t), 2, 1.8, L / 12, a); }
+      for (let m = 0; m < 6; m++) sehir.kutu(T, x + Math.cos(m * 1.047) * 3.3, Y + 14.8, z + Math.sin(m * 1.047) * 3.3, 1.5, 1.8, 1.5); });
+    sehir.kutu(0xc9ab7c, 6, Y + 8, hz, 20, 16, 13).kutu(0x8e7048, 6, Y + 16.6, hz, 21.5, 1.4, 14.5);
+    const ux = 66, uz = hz + 34, B = 0xb06a42; sehir.kutu(0xc7ac82, ux - 13, 31, uz, 20, 12, 13).ekle(new THREE.CylinderGeometry(2.6, 3.4, 27, 12), B, ux + 2.2, 43, uz, 0, 0, -.13).ekle(new THREE.CylinderGeometry(3.7, 3, 2, 12), 0x8f5230, ux + 3.7, 54.5, uz, 0, 0, -.13).ekle(new THREE.CylinderGeometry(1.9, 1.9, 6, 12), B, ux + 4.2, 58.4, uz, 0, 0, -.13).ekle(new THREE.ConeGeometry(2.4, 4, 12), 0x6b7177, ux + 4.85, 63.3, uz, 0, 0, -.13);
+    sehir.ekle(new THREE.CylinderGeometry(14, 26, 22, 12), 0xa8936a, ux - 6, 17, uz); }
   // şehir dışı: arka mahalle ve dağlar
-  for (let k = 0; k < 13; k++) { const a = -SINIR - 5 + k * 33; bina(a, -SINIR - 24, 22, 14, 4 + 3.2 * (3 + (sr() * 6 | 0)), [], 0); bina(-SINIR - 26, a, 14, 22, 4 + 3.2 * (2 + (sr() * 6 | 0)), [], 0); bina(SINIR + 26, a, 14, 22, 4 + 3.2 * (2 + (sr() * 6 | 0)), [], 0); }
+  for (let k = 0; k < 13; k++) { const a = -SINIR - 5 + k * 33; if (Math.abs(a) > 75) bina(a, -SINIR - 24, 22, 14, 4 + 3.2 * (3 + (sr() * 6 | 0)), [], 0); bina(-SINIR - 26, a, 14, 22, 4 + 3.2 * (2 + (sr() * 6 | 0)), [], 0); bina(SINIR + 26, a, 14, 22, 4 + 3.2 * (2 + (sr() * 6 | 0)), [], 0); }
   for (let k = 0; k < 26; k++) agac(-SINIR + k * 15.4, SINIR + 14.5, .9);
   for (let k = 0; k < 40; k++) suslu.kutu(0xf3f3ef, -SINIR + k * 9.8, .75, SINIR + 17, .2, 1.1, .2).kutu(0xf3f3ef, -SINIR + 4.9 + k * 9.8, 1.1, SINIR + 17, 9.8, .1, .1);
   for (let k = 0; k < 16; k++) { const a = -450 + k * 60; sehir.ekle(new THREE.ConeGeometry(1, 1, 6), [0x6f9a63, 0x86a56e, 0x5f8d6b][k % 3], a, 8, 430 + (k % 2) * 45, 0, k, 0, 70, 40 + (k * 37 % 46), 50); }
@@ -220,7 +245,7 @@ function sehirKur() {
 const lamba = new Kume();
 sehirKur();
 const lambaM = new THREE.MeshBasicMaterial({ color: 0x999999 });
-sahne.add(zemin.yap(null, false), sehir.yap(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })), binalar.yap(BINA), dukkanlar.yap(DUKKAN, false), suslu.yap(), lamba.yap(lambaM, false, false));
+sahne.add(zemin.yap(null, false), sehir.yap(new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })), binalar.yap(BINA), dukkanlar.yap(DUKKAN, false), suslu.yap(), levhalar.yap(LEVHA, false), lamba.yap(lambaM, false, false));
 const deniz = new THREE.Mesh(new THREE.PlaneGeometry(1400, 420, 60, 24), new THREE.MeshPhongMaterial({ color: 0x2f93c0, shininess: 90, specular: 0x88aabb, flatShading: true }));
 deniz.rotation.x = -Math.PI / 2; deniz.position.set(0, -.6, SINIR + 17 + 210); sahne.add(deniz);
 
@@ -522,18 +547,29 @@ function carpis(r) { // binalar ve sınır
   }
   const X = SINIR + 9, Z = SINIR + 14; if (Math.abs(o.x) > X) { o.x = clamp(o.x, -X, X); o.v *= .9; } if (o.z < -X || o.z > Z) { o.z = clamp(o.z, -X, Z); o.v *= .9; }
 }
-function vurus(nx, nz) { const y = -(Math.sin(o.h) * nx + Math.cos(o.h) * nz) * Math.sign(o.v || 1); if (y > 0) { if (Math.abs(o.v) * y > 9) { sarsinti = .5; bip([[90, .18]], 'sawtooth', .2); } o.v *= 1 - y * .75; const t = Math.sin(o.h) * nz - Math.cos(o.h) * nx; if (y < .98) o.h -= Math.sign(t) * .05; // duvara sürtünce yol boyuna döndür
-  } }
+function vurus(nx, nz) { // sert çarpınca yavaşlat, sürtünürken duvar boyunca kaydır
+  const yon = Math.sign(o.v || 1), sx = Math.sin(o.h) * yon, sz = Math.cos(o.h) * yon, y = -(sx * nx + sz * nz);
+  if (y <= 0) return;
+  const hiz = Math.abs(o.v) * y;
+  if (hiz > 9) { sarsinti = .5; bip([[90, .18]], 'sawtooth', .2); }
+  o.v *= 1 - y * (hiz > 4 ? .6 : .06);
+  if (y < .12) return;
+  // burnu duvardayken oyuncunun çevirdiği yöne, değilse en yakın yöne dön
+  const oyuncu = y > .75 && Math.abs(o.dir) > .2;
+  o.h += (oyuncu ? -Math.sign(o.dir) * yon : -Math.sign(sx * nz - sz * nx)) * .06;
+}
 
 function adim(dt) {
   G.t += dt; G.saat = (G.saat + dt / 420) % 1; const is = G.is;
   // sürüş
   let gx = gir.x + (tus.ArrowRight || tus.KeyD ? 1 : 0) - (tus.ArrowLeft || tus.KeyA ? 1 : 0), gy = gir.y + (tus.ArrowUp || tus.KeyW ? 1 : 0) - (tus.ArrowDown || tus.KeyS ? 1 : 0);
-  gx = clamp(gx, -1, 1); gy = clamp(gy, -1, 1); if (Math.abs(gx) < .12) gx = 0;
+  gx = clamp(gx, -1, 1); gy = clamp(gy, -1, 1); if (Math.abs(gx) < .1) gx = 0;
+  if (gir.x || gir.y) { if (gy > -.45) gy = Math.min(1, Math.hypot(gx, gy)); } // kolu yana itmek de gaz verir, geri çekmek frendir
+  if (gy > 0) gy *= 1 - .6 * Math.abs(gx);                                    // viraja girerken kendiliğinden yavaşlar
   let ust = siren ? 31 : 26;
   if (is?.y) { const d = Math.hypot(is.y.x - o.x, is.y.z - o.z), yk = is.tip === 'yaya' ? 16 : 24; if (d < yk) ust = Math.min(ust, is.hiz + 4 + d * .35); } // kovalarken dibinde kalmayı kolaylaştırır
-  if (gy > .1) { const h = gy * ust; o.v += (o.v < h ? 13 * (1 - o.v / 42) : -9) * dt; } else if (gy < -.25) o.v = o.v > .3 ? Math.max(0, o.v - 30 * dt) : Math.max(-4.5, o.v - 7 * dt); else o.v -= Math.sign(o.v) * Math.min(Math.abs(o.v), (4 + Math.abs(o.v) * .25) * dt);
-  o.dir = lerp(o.dir, gx, 1 - Math.exp(-9 * dt)); o.h -= o.dir * 2.5 * Math.min(1, Math.abs(o.v) / 6) * (1 - Math.abs(o.v) / 62) * Math.sign(o.v || 1) * dt;
+  if (gy > .1) { const h = gy * ust; o.v += (o.v < h ? 13 * (1 - o.v / 42) : -9 - 15 * Math.abs(gx)) * dt; } else if (gy < -.25) o.v = o.v > .3 ? Math.max(0, o.v - 30 * dt) : Math.max(-4.5, o.v - 7 * dt); else o.v -= Math.sign(o.v) * Math.min(Math.abs(o.v), (4 + Math.abs(o.v) * .25) * dt);
+  o.dir = lerp(o.dir, gx, 1 - Math.exp(-14 * dt)); o.h -= o.dir * 3.3 * Math.min(1, (Math.abs(o.v) + 1.8) / 3.5) * (1 - Math.abs(o.v) / 52) * Math.sign(o.v || 1) * dt;
   o.x += Math.sin(o.h) * o.v * dt; o.z += Math.cos(o.h) * o.v * dt; carpis(.9);
   o.fren = gy < -.25 && o.v > 0;
   // trafik
@@ -585,7 +621,7 @@ const RK = [ // saat, üst gök, ufuk, güneş, güneş gücü, ortam
 function isikla() {
   let i = 0; while (RK[i + 1][0] < G.saat) i++; const a = RK[i], b = RK[i + 1], t = (G.saat - a[0]) / (b[0] - a[0]), U = gok.material.uniforms;
   U.ust.value.lerpColors(a[1], b[1], t); U.alt.value.lerpColors(a[2], b[2], t); sahne.fog.color.copy(U.alt.value); gunes.color.lerpColors(a[3], b[3], t); gunes.intensity = lerp(a[4], b[4], t); hemi.intensity = lerp(a[5], b[5], t);
-  const g = clamp((.6 - hemi.intensity) / .2, 0, 1); BINA.emissiveIntensity = g * .9; DUKKAN.emissiveIntensity = g * .55; lambaM.color.setScalar(.55 + g * .45); far.intensity = g * 1.5;
+  const g = clamp((.6 - hemi.intensity) / .2, 0, 1); BINA.emissiveIntensity = g * .9; DUKKAN.emissiveIntensity = g * .55; LEVHA.emissiveIntensity = .12 + g * .5; lambaM.color.setScalar(.55 + g * .45); far.intensity = g * 1.5;
   gunes.position.set(o.x + 40, 95, o.z + 48); gunes.target.position.set(o.x, 0, o.z);
 }
 
@@ -594,7 +630,7 @@ let kamH = 0, kamR = 6, kamIlk = true;
 const icinde = (x, z) => engeller.some(e => x > e.x0 - .6 && x < e.x1 + .6 && z > e.z0 - .6 && z < e.z1 + .6);
 function goster(dt) {
   const m = mot, menude = G.mod === 'menu', hizli = Math.abs(o.v);
-  m.g.position.set(o.x, 0, o.z); m.g.rotation.y = o.h; o.yat = lerp(o.yat, o.dir * Math.min(.5, hizli * .024), 1 - Math.exp(-8 * dt)); m.yat.rotation.z = menude ? .07 : o.yat; m.on.rotation.y = -o.dir * .16;
+  m.g.position.set(o.x, 0, o.z); m.g.rotation.y = o.h; o.yat = lerp(o.yat, o.dir * Math.min(.55, hizli * .045), 1 - Math.exp(-8 * dt)); m.yat.rotation.z = menude ? .07 : o.yat; m.on.rotation.y = -o.dir * .16;
   if (G.mod === 'oyun') for (const w of m.teker) w.rotation.x += o.v * dt / .43;
   kah.kask.visible = !menude && G.mod !== 'kart'; kah.sac.visible = !kah.kask.visible; kah.bas.rotation.y = menude ? -.4 + Math.sin(G.gor * .7) * .2 : -o.dir * .35; kah.g.rotation.x = menude ? 0 : Math.min(.12, hizli * .004);
   m.stop.material.color.setHex(o.fren ? 0xff3030 : 0x881111);
@@ -605,7 +641,7 @@ function goster(dt) {
     const a = o.h - .6 + Math.sin(G.gor * .22) * .35, r = dik ? 5.3 : 4.1; kam.position.set(o.x + Math.sin(a) * r, 1.45, o.z + Math.cos(a) * r); kam.lookAt(o.x, dik ? 1.12 : 1.25, o.z); kamIlk = true;
   } else {
     if (kamIlk) { kamH = o.h; kamIlk = false; }
-    kamH += Math.atan2(Math.sin(o.h - kamH), Math.cos(o.h - kamH)) * (1 - Math.exp(-5 * dt));
+    kamH += Math.atan2(Math.sin(o.h - kamH), Math.cos(o.h - kamH)) * (1 - Math.exp(-6 * dt));
     let r = 5.6 + hizli * .06; while (r > 2.4 && icinde(o.x - Math.sin(kamH) * r, o.z - Math.cos(kamH) * r)) r -= .4;
     kamR = lerp(kamR, r, 1 - Math.exp(-(r < kamR ? 12 : 3) * dt)); sarsinti = Math.max(0, sarsinti - dt); const sr = () => rnd(-.2, .2) * sarsinti;
     kam.position.set(o.x - Math.sin(kamH) * kamR + sr(), 3.1 + Math.max(0, 5 - kamR) * .5 + sr(), o.z - Math.cos(kamH) * kamR);
@@ -622,6 +658,13 @@ function kucukHarita() {
   const is = G.is; if (is) { let dx = (is.x - o.x) * k, dz = (is.z - o.z) * k; const L = Math.hypot(dx, dz), M = 66; if (L > M) { dx *= M / L; dz *= M / L; } c.fillStyle = is.y ? '#ff2038' : '#ffc83d'; c.strokeStyle = '#111'; c.lineWidth = 2; c.beginPath(); c.arc(dx, dz, 6.5, 0, 7); c.fill(); c.stroke(); }
   c.setTransform(1, 0, 0, 1, 104, 104); c.fillStyle = '#fff'; c.strokeStyle = '#111'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -15); c.lineTo(10, 11); c.lineTo(0, 5); c.lineTo(-10, 11); c.closePath(); c.stroke(); c.fill();
 }
+function neredeyiz() {
+  if (o.z > SINIR - 8) return 'Hazar Gölü sahili';
+  if (o.z < -SINIR + 8) return 'Harput yolu';
+  if (Math.abs(o.x) < 10) return 'Gazi Caddesi';
+  const t = plan[clamp((o.z + SINIR) / P | 0, 0, N - 1)][clamp((o.x + SINIR) / P | 0, 0, N - 1)];
+  return { c: 'Çarşı', m: 'Cami önü', p: 'Park', k: 'Merkez', b: 'Elazığ' }[t];
+}
 function boyut() { ren.setPixelRatio(oran); ren.setSize(innerWidth, innerHeight, false); kam.aspect = innerWidth / innerHeight; kam.updateProjectionMatrix(); }
 addEventListener('resize', boyut); boyut();
 
@@ -630,7 +673,7 @@ function tik(dt, ciz = true) {
   G.gor += dt; if (G.mod === 'oyun') adim(dt);
   if (uyT > 0 && (uyT -= dt) <= 0) $('uyari').style.opacity = 0;
   if (ac) { const t = ac.currentTime, c = sesli && G.mod === 'oyun'; motSes.frequency.setTargetAtTime(42 + (Math.abs(o.v) % 11) * 5 + Math.abs(o.v) * 2.4, t, .06); motKaz.gain.setTargetAtTime(c ? .05 + Math.abs(o.v) * .0012 : 0, t, .08); sirSes.frequency.setTargetAtTime(760 + Math.sin(G.gor * 5) * 330, t, .02); sirKaz.gain.setTargetAtTime(c && siren ? .035 : 0, t, .05); }
-  if (ciz) { goster(dt); if (G.mod !== 'menu' && kare++ % 3 === 0) { kucukHarita(); $('hiz').firstElementChild.textContent = Math.round(Math.abs(o.v) * 3.6); } }
+  if (ciz) { goster(dt); if (G.mod !== 'menu' && kare++ % 3 === 0) { kucukHarita(); $('yer').textContent = neredeyiz(); $('hiz').firstElementChild.textContent = Math.round(Math.abs(o.v) * 3.6); } }
 }
 // başlangıç: fotoğraftaki gibi, dükkân önünde
 o.x = dugum(0) + 30; o.z = dugum(2) - 5; o.h = Math.PI / 2 - .2;
