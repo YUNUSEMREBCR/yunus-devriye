@@ -44,6 +44,8 @@ button.alt{background:#3b404c}[hidden]{display:none!important}
 #menu h1{margin:0;font-size:clamp(52px,16vw,92px);line-height:.86;text-shadow:0 4px 0 #0006}
 #menu p{margin:0 0 14px;max-width:420px;font-size:16px}#menu button{width:min(100%,380px);font-size:27px;min-height:64px}
 #perde{position:fixed;inset:0;background:#080a0fb8;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--t) + 10px) 10px calc(var(--b) + 10px)}
+#perde.acik{background:none}
+#sap{position:fixed;left:50%;top:12%;width:min(84vw,340px);transform:translateX(-50%);pointer-events:none;animation:pat .16s ease-out}@keyframes pat{from{transform:translateX(-50%) scale(.3)}}
 #kart{width:100%;max-width:520px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--coal);border-radius:20px;padding:18px;border-top:6px solid var(--red)}
 @media(min-width:700px){#perde{align-items:center}#telsiz{top:20px}}
 #kart h2{margin:0 0 8px;font-size:31px;line-height:1}#kart p{margin:0 0 14px;font-size:17px}
@@ -73,13 +75,15 @@ dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}
   <div id="uyari"></div>
   <div id="joy"><i></i></div>
   <div id="hiz" class="num"><span>0</span><small>km/s</small></div>
-  <div id="btns"><button id="ses">Ses açık</button><button id="korna">Korna</button><button id="siren">Siren</button></div>
+  <div id="btns"><button id="ses">Ses açık</button><button id="siren">Siren</button></div>
   <section id="telsiz" hidden><header><i></i><span>Merkezden anons</span></header><p></p><button>Anlaşıldı, gidiyorum</button></section>
 </div>
 <div id="menu"><h1>Yunus<br><span id="ad">Samet</span></h1><div><p>Elazığ sana emanet gakgoş. Telsizi dinle, kaçanı yakala, çevirmede bahanelere kanma.</p><button id="basla">Vardiyaya başla</button></div></div>
+<svg id="sap" viewBox="58 0 184 168" hidden aria-label="Şaplak"><path d="M150 4l22 30 40-24 4 36 50-10-20 33 50 16-46 18 26 32-48-4-6 34-40-22-26 24-22-28-42 22 0-36-52 4 28-32-50-16 48-18-24-34 52 10 4-36 34 24z" fill="#ffc83d" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><text x="150" y="102" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="56" fill="#d9152b" stroke="#fff" stroke-width="7" paint-order="stroke" transform="rotate(-6 150 90)">ŞAPLAK!</text></svg>
 <div id="perde" hidden><div id="kart"></div></div>
 <script src="three.min.js"></script>
-<script src="metinler.js?v=2"></script>
-<script src="oyun.js?v=2"></script>
+<script src="metinler.js?v=3"></script>
+<script src="ses.js?v=3"></script>
+<script src="oyun.js?v=3"></script>
 </body>
 </html>

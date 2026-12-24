@@ -46,6 +46,9 @@ const METIN = {
       sec: [['Sandalyeyi al, motoru oraya park et', 90, 'İkisi de sustu, barıştı ve beraber sana söylenmeye başladı.'], ['Taş kâğıt makas yaptır', 100, 'Final üç buçuk dakika sürdü. Kaybeden, kazanana çay ısmarladı.'], ['İkisini de dinle', 40, 'Konu 1994 yılına kadar gitti. Hâlâ dinliyorsun.']] }
   ],
 
+  // Enseye şaplaktan sonra suçlunun lafı
+  saplak: ['Ah gakgoş! Bi daha yaparsam iki tane vur.', 'Babam da tam buraya vururdu, duygulandım.', 'Eyvallah abi, aklım başıma geldi. Sol tarafı da çalışmaya başladı.', 'Harput\'tan duydular bunu ya.', 'Tamam tamam, orcikleri de geri vereyim.'],
+
   carpma: ['Sigortacı arıyor…', 'Kaporta gitti!', 'Amir bunu görmesin', 'Boya çiziği o, silinir'],
   yayaKacti: ['Yavaş abi!', 'Hoop!', 'Ödüm koptu!', 'Evladım yavaş!'],
   kacti: ['Şahıs ara sokakta izini kaybettirdi. Merkez not aldı: "Bir çay içsin, kendine gelsin."', 'Kaçtı gitti. Telsizde kısa bir sessizlik oldu, sonra biri öksürdü.']
