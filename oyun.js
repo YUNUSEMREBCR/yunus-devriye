@@ -17,13 +17,47 @@ glb.load('model/yunus_adv_750.glb', ({ scene: m }) => {
   mot.stop = new THREE.Mesh(yuvKutu(.15, .03, .02, .009, 2), new THREE.MeshBasicMaterial({ color: 0x881111 })); mot.stop.position.set(0, .93, -1.06); mot.yat.add(mot.stop);
 }, undefined, () => { const y = devriyeMotoru(); mot.yat.add(...y.yat.children); Object.assign(mot, { teker: y.teker, tepe: y.tepe, stop: y.stop, on: y.on }); });
 /* Samet: Emre'nin karakter modeli. Hareketler dosyadaki Idle, Walk, Run, Ride; el, baş ve şaplak hareketi iskeletin üstüne eklenir. */
+// Karakter dosyasına dokunmadan yüklerken biçim verir: kaslı gövde + ense/yan saç + tutamlar
+const tepeE = (x, m, g) => Math.exp(-(((x - m) / g) ** 2));
+function kasla(q) {
+  const P = q.geometry.attributes.position, I = q.geometry.attributes.skinIndex, W = q.geometry.attributes.skinWeight, S = q.skeleton, ad = q.material.name, v = V(), l = V(), n = V(), top = V(), don = S_ => new THREE.Matrix3().setFromMatrix4(S_.clone().invert()), D = S.boneInverses.map(don), al = (A, i, k) => A['get' + 'XYZW'[k]](i);
+  const ilk = P.array.slice(), ek = /crimson|piping/i.test(ad) ? .007 : /badge|zipper/i.test(ad) ? .009 : 0;
+  for (let i = 0; i < P.count; i++) {
+    v.fromBufferAttribute(P, i); top.set(0, 0, 0);
+    for (let k = 0; k < 4; k++) { const w = al(W, i, k); if (!w) continue; const b = S.bones[al(I, i, k)].name.replace('.', ''), sol = b.endsWith('L') ? 1 : -1; l.copy(v).applyMatrix4(S.boneInverses[al(I, i, k)]); const y = l.y; n.set(0, 0, 0);
+      if (b.startsWith('UpperArm')) { const f = .3 * tepeE(y, .13, .12) + .2 * tepeE(y, .0, .09); n.set(l.x * f, 0, l.z * f).applyMatrix3(D[al(I, i, k)]); n.x += sol * .014; }
+      else if (b.startsWith('Forearm')) { const f = .24 * tepeE(y, .07, .1); n.set(l.x * f, 0, l.z * f).applyMatrix3(D[al(I, i, k)]); n.x += sol * .014 * clamp(1 - y / .22, 0, 1); }
+      else if (b === 'Chest' || b === 'Spine') { const f = tepeE(v.y, 1.36, .13), on = clamp(v.z / .08, 0, 1), arka = clamp(-v.z / .08, 0, 1); n.x = v.x * .1 * f; n.z = v.z * .1 * f + on * .026 * tepeE(Math.abs(v.x), .085, .06) * tepeE(v.y, 1.34, .065) - arka * .018 * tepeE(Math.abs(v.x), .1, .06) * tepeE(v.y, 1.33, .1); n.y = .02 * tepeE(Math.abs(v.x), .1, .045) * clamp((v.y - 1.4) / .06, 0, 1); if (ek) n.z += Math.sign(v.z) * ek * clamp(Math.abs(v.z) / .06, 0, 1); }
+      else if (b === 'Neck') { n.x = v.x * .14; n.z = v.z * .1; }
+      else if (b.startsWith('Thigh')) { const f = .12 * tepeE(v.y, .72, .16); n.x = (v.x - sol * .093) * f; n.z = v.z * f; }
+      else if (b.startsWith('Shin')) { const f = .12 * tepeE(v.y, .4, .1); n.x = (v.x - sol * .093) * f; n.z = v.z * f; }
+      top.addScaledVector(n, w); }
+    P.setXYZ(i, v.x + top.x, v.y + top.y, v.z + top.z);
+  }
+  // normaller: aynı noktada aynı yöne bakan kopyalar birlikte yumuşatılır, keskin kenarlar kalır
+  const N = q.geometry.attributes.normal, eski = N.array.slice(), kume = new Map(), an = i => [ilk[i * 3], ilk[i * 3 + 1], ilk[i * 3 + 2], eski[i * 3] * .02, eski[i * 3 + 1] * .02, eski[i * 3 + 2] * .02].map(x => Math.round(x * 2500)).join();
+  P.needsUpdate = true; if (/skin/i.test(ad)) return; q.geometry.computeVertexNormals(); const ak = []; for (let i = 0; i < P.count; i++) { const a = an(i); if (!kume.has(a)) kume.set(a, V()); ak[i] = kume.get(a); ak[i].add(n.fromBufferAttribute(N, i)); }
+  for (let i = 0; i < P.count; i++) { n.copy(ak[i]).normalize(); N.setXYZ(i, n.x, n.y, n.z); }
+}
+function sacYap(ten, bas) { // ten: yüz ağı (bağlama pozunda), bas: kafa kemiği
+  const g = ten.geometry.clone(), P = g.attributes.position, N = g.attributes.normal, C = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), ax = Math.abs(x); // saç çizgisi: ensede alçak, kulak üstünde yüksek, önde favori
+    const alt = z < -.03 ? 1.6 + ax * .1 : z < .02 ? lerp(1.61, 1.668, (z + .03) / .05) : z < .036 ? 1.668 : 1.668 + (z - .036) * 9, k = clamp((y - alt) / .03, -1, 1), e = k * .0075 - (ax > .0905 && y < 1.67 ? .02 : 0);
+    P.setXYZ(i, x + N.getX(i) * e, y, z + N.getZ(i) * e); const t = .8 + .45 * Math.abs(Math.sin(x * 420 + z * 310)); C.set([.05 * t, .032 * t, .022 * t], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(C, 3)); const yan = new THREE.SkinnedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, envMapIntensity: .5 })); yan.bind(ten.skeleton, ten.bindMatrix); yan.frustumCulled = false; ten.parent.add(yan);
+  let r = 7; const R = () => (r = (r * 16807) % 2147483647) / 2147483647, K = new Kume(), renk = [0x0f0a07, 0x150e0a, 0x0b0706, 0x1a120c];
+  for (let kat = 0; kat < 3; kat++) for (let i = 0; i < 17; i++) { const u = (i + R() * .7) / 17 * 2 - 1, X = u * .082, kis = Math.sqrt(1 - u * u * .72), j = () => (R() - .5) * .012, h = .012 * kat, z0 = [.088, .052, .012][kat];
+    const e = new THREE.CatmullRomCurve3([V(X * .86, .2 + kis * .012 + h * .7, z0 * (.72 + .26 * kis) - .004), V(X * .9 + j(), .214 + kis * .026 + h * .5, z0 * .96 + j() * .5), V(X * .92 + j(), .21 + kis * .042 + h * .2, z0 - .035 + j()), V(X * .88 + j(), .196 + kis * .046, Math.max(z0 - .08, -.052)), V(X * .72, .165 + kis * .03, Math.max(z0 - .11, -.07))]);
+    const t = new THREE.TubeGeometry(e, 12, .0105, 6), p = t.attributes.position; for (let a = 0; a <= 12; a++) { const o = e.getPointAt(a / 12), f = .35 + .75 * Math.sin(Math.PI * Math.min(1, a / 12 * .82 + .16)); for (let b = 0; b <= 6; b++) { const m = a * 7 + b; p.setXYZ(m, o.x + (p.getX(m) - o.x) * f, o.y + (p.getY(m) - o.y) * f, o.z + (p.getZ(m) - o.z) * f); } } t.computeVertexNormals(); K.ekle(t, renk[(R() * 4) | 0]); }
+  const tut = K.yap(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, envMapIntensity: .55 })); bas.add(tut); return tut;
+}
 class Kahraman {
   constructor() {
     this.g = new THREE.Group(); sahne.add(this.g); this.j = {}; for (const a of ['kalca', 'govde', 'bas', 'omL', 'omR', 'diL', 'diR']) this.j[a] = new THREE.Object3D(); this.hedefA = 'Idle'; this.hizC = 1; this.agir = {}; this.kask = { visible: false }; this.sac = { visible: true };
     glb.load('model/yunus_character.glb', ({ scene: m, animations }) => {
       m.traverse(q => { if (q.isMesh) { q.castShadow = q.receiveShadow = true; q.frustumCulled = false; q.material.envMapIntensity = .5; } }); this.g.add(m); this.m = m; this.mix = new THREE.AnimationMixer(m); this.ak = {}; for (const c of animations) { const a = this.mix.clipAction(c); a.play(); a.setEffectiveWeight(c.name === 'Idle' ? 1 : 0); this.ak[c.name] = a; }
       const B = ad => m.getObjectByName(ad) || m.getObjectByName(ad.replace('.', '')); this.k = { kalca: B('Pelvis'), govde: B('Spine'), bas: B('Head'), omL: B('UpperArm.R'), omR: B('UpperArm.L'), diL: B('Forearm.R'), diR: B('Forearm.L') }; this.elL = B('Hand.R'); this.elR = B('Hand.L'); this.taban = new Map(Object.values(this.k).map(b => [b, b.quaternion.clone()]));
-      const kb = new Kume(); kb.ekle(new THREE.SphereGeometry(.137, 30, 18, 0, 6.2832, 0, 1.86), 0xf1f1ef, 0, .15, -.008).ekle(new THREE.SphereGeometry(.1385, 30, 5, 0, 6.2832, 1.1, .16), 0xb3121f, 0, .15, -.008).ekle(new THREE.SphereGeometry(.142, 24, 6, .6, 1.94, 1.08, .3), 0x20262c, 0, .154, 0); this.kaskM = kb.yap(M.parlak); this.k.bas.add(this.kaskM); this.sacM = []; m.traverse(q => { if (q.isMesh && /hair/i.test(q.material.name)) this.sacM.push(q); });
+      const kb = new Kume(); kb.ekle(new THREE.SphereGeometry(.137, 30, 18, 0, 6.2832, 0, 1.86), 0xf1f1ef, 0, .15, -.008).ekle(new THREE.SphereGeometry(.1385, 30, 5, 0, 6.2832, 1.1, .16), 0xb3121f, 0, .15, -.008).ekle(new THREE.SphereGeometry(.142, 24, 6, .6, 1.94, 1.08, .3), 0x20262c, 0, .154, 0); this.kaskM = kb.yap(M.parlak); this.k.bas.add(this.kaskM); this.sacM = []; m.traverse(q => { if (q.isMesh && /hair/i.test(q.material.name)) this.sacM.push(q); }); const ag = []; m.traverse(q => { if (q.isSkinnedMesh) ag.push(q); }); ag.forEach(kasla); for (const q of this.sacM) if (/detail/i.test(q.material.name)) q.removeFromParent(); this.sacM.push(sacYap(ag.find(q => q.material.name === 'Skin'), this.k.bas));
     });
   }
   sifir() { for (const a in this.j) this.j[a].rotation.set(0, 0, 0); }
