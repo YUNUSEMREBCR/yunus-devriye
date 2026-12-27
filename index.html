@@ -4,86 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Yunus Samet Devriyede</title>
-<meta name="claude:search" content="Türkçe 3D motosiklet devriye oyunu. Oyuncu kırmızı siyah montlu bir motorlu polisle Elazığ'dan esinlenen bir şehirde gezer, telsiz anonslarını dinler, kaçanları kovalar, trafik çevirmesinde evrak kontrol eder ve komik ihbarları çözer. Telefonda parmakla, bilgisayarda klavyeyle oynanır.">
+<meta name="claude:search" content="Türkçe 3D açık dünya devriye oyunu. Gerçek Elazığ sokaklarında motor ya da arabayla gezilir, on bölümlük hikâye ve yan görevler oynanır: kovalamaca, iz arama, takip, trafik çevirmesi. Telefonda parmakla, bilgisayarda klavyeyle oynanır.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--red:#d9152b;--ink:#fff;--coal:#14161b;--coal2:#23262e;--blue:#2f7bff;--gold:#ffc83d;
---t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--red:#d9152b;--coal:#14161b;--coal2:#23262e;--blue:#2f7bff;--gold:#ffc83d;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#8ec9ee;color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;
-touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#20262c;color:#fff;font:500 16px/1.4 Barlow,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 h1,h2,b,button,.num{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800}
 button{font-size:21px;border:0;border-radius:12px;min-height:50px;padding:8px 20px;color:#fff;background:var(--red);cursor:pointer;touch-action:manipulation}
-button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-button.alt{background:#3b404c}[hidden]{display:none!important}
-#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
-#skor{position:absolute;left:12px;top:calc(var(--t) + 12px);display:flex;gap:9px;align-items:center;background:#14161bd9;border-radius:14px;padding:5px 14px 5px 5px}
-#skor svg{width:50px;height:50px;border-radius:10px;background:#5c84a8}
-#puan{font-size:27px;line-height:1}#rutbe{font-size:13px;line-height:1.2;color:#d6dbe6}
-#map{position:absolute;right:12px;top:calc(var(--t) + 12px);width:104px;height:104px;border-radius:50%;border:3px solid #14161b}
-#yer{position:absolute;right:12px;top:calc(var(--t) + 120px);width:104px;text-align:center;font:800 16px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 1px 3px #000}
-#gorev{position:absolute;left:12px;top:calc(var(--t) + 82px);max-width:calc(100% - 140px);background:var(--red);border-radius:10px;padding:6px 12px;line-height:1.2}
-#gorev b{font-size:20px;display:block}#gorev span{font-size:15px}
-#telsiz{position:absolute;left:12px;right:12px;top:calc(var(--t) + 160px);max-width:520px;margin:auto;background:#14161bf2;border-radius:16px;padding:12px 14px 14px;border-bottom:5px solid var(--red)}
-#telsiz header{display:flex;gap:10px;align-items:center;font:800 19px "Barlow Condensed",sans-serif}
-#telsiz header i{width:12px;height:12px;border-radius:50%;background:#ff3a4e;animation:yan .7s infinite alternate}
-@keyframes yan{to{opacity:.2}}
-#telsiz p{margin:7px 0 11px;min-height:66px;font-size:17px}#telsiz button{width:100%}
-#halka{position:absolute;left:50%;top:39%;width:92px;height:92px;margin:-46px;transform-origin:center}
-#uyari{position:absolute;left:12px;right:12px;top:31%;text-align:center;font:800 27px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000a;transition:opacity .25s}
-#btns{position:absolute;right:14px;bottom:calc(var(--b) + 22px);display:flex;flex-direction:column;gap:12px;align-items:flex-end}
-#btns button{width:82px;height:82px;border-radius:50%;padding:0;font-size:20px;background:#14161bd9;border:3px solid #ffffff55}
-#btns #siren.on{background:var(--blue);border-color:#fff}
-#btns #ses{width:54px;height:54px;min-height:0;font-size:15px}
-#joy{position:absolute;width:132px;height:132px;margin:-66px;border-radius:50%;background:#14161b55;border:3px solid #ffffff66;left:92px;bottom:calc(var(--b) + 24px)}
-#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff}
-#joy{margin:0}#joy{left:24px}
+button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button.alt{background:#3b404c}[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none}#hud button,#map,#skor{pointer-events:auto}
+#hud.sahne>*:not(#konusma):not(#uyari){visibility:hidden}
+#skor{position:absolute;left:12px;top:calc(var(--t) + 12px);display:flex;gap:9px;align-items:center;background:#14161bd9;border-radius:14px;padding:5px 14px 5px 5px;cursor:pointer}
+#skor svg{width:50px;height:50px;border-radius:10px;background:#5c84a8}#puan{font-size:27px;line-height:1}#rutbe{font-size:13px;line-height:1.2;color:#d6dbe6}
+#arti{position:absolute;left:150px;top:calc(var(--t) + 20px);font:800 30px "Barlow Condensed",sans-serif;color:var(--gold);opacity:0;text-shadow:0 2px 4px #000}#arti.git{animation:cik 1.4s ease-out}@keyframes cik{0%{opacity:0;transform:translateY(14px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+#map{position:absolute;right:12px;top:calc(var(--t) + 12px);width:112px;height:112px;border-radius:50%;border:3px solid #14161b;cursor:pointer}
+#yer{position:absolute;right:6px;top:calc(var(--t) + 128px);width:124px;text-align:center;font:800 15px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 1px 3px #000,0 0 6px #000}
+#gorev{position:absolute;left:12px;top:calc(var(--t) + 80px);max-width:calc(100% - 150px);background:#14161be6;border-left:5px solid var(--red);border-radius:8px;padding:6px 12px;line-height:1.2}#gorev b{font-size:20px;display:block}#gorev span{font-size:15px}
+.alt-panel{position:absolute;left:10px;right:10px;bottom:calc(var(--b) + 12px);max-width:560px;margin:auto;background:#14161bf2;border-radius:16px;padding:12px 14px 14px;border-top:5px solid var(--red)}
+#telsiz{bottom:auto;top:calc(var(--t) + 164px)}#telsiz p{margin:4px 0 10px;font-size:17px}#telsiz div{display:grid;grid-template-columns:2fr 1fr;gap:8px}#telsiz b,#konusma b{font-size:19px;color:var(--gold)}
+#konusma{pointer-events:auto;cursor:pointer;display:grid;grid-template-columns:82px 1fr;gap:12px;min-height:138px}#konusma .yz svg{width:82px;border-radius:12px;display:block;background:#5c84a8}#konusma p{margin:3px 0 0;font-size:18px;line-height:1.35}#konusma small{color:#aeb6c4;position:absolute;right:14px;bottom:8px;font-size:13px}#konusma.telsiz{border-color:var(--blue)}
+#halka{position:absolute;left:50%;top:37%;width:92px;height:92px;margin:-46px}
+#uyari{position:absolute;left:12px;right:12px;top:27%;text-align:center;font:800 27px/1.1 "Barlow Condensed",sans-serif;text-shadow:0 2px 0 #000,0 0 12px #000a;transition:opacity .25s}
+#btns{position:absolute;right:14px;bottom:calc(var(--b) + 22px);display:flex;flex-direction:column;gap:12px;align-items:flex-end}#btns button{width:80px;height:80px;border-radius:50%;padding:0;font-size:21px;background:#14161bd9;border:3px solid #ffffff55}#btns #siren.on{background:var(--blue);border-color:#fff}#btns #ses{width:54px;height:54px;min-height:0;font-size:14px;line-height:1}
+#joy{position:absolute;width:132px;height:132px;left:24px;bottom:calc(var(--b) + 24px);border-radius:50%;background:#14161b55;border:3px solid #ffffff66}#joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fffd}
 #hiz{position:absolute;left:50%;bottom:calc(var(--b) + 20px);transform:translateX(-50%);text-align:center;font-size:36px;line-height:.9;text-shadow:0 2px 6px #000a}#hiz small{display:block;font-size:14px}
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + 26px) 20px calc(var(--b) + 24px);background:linear-gradient(#0a142490,#0000 26%,#0000 70%,#0a0c12e0 86%);text-align:center;align-items:center}
-#menu h1{margin:0;font-size:clamp(52px,16vw,92px);line-height:.86;text-shadow:0 4px 0 #0006}
-#menu p{margin:0 0 14px;max-width:420px;font-size:16px}#menu button{width:min(100%,380px);font-size:27px;min-height:64px}
-#perde{position:fixed;inset:0;background:#080a0fb8;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--t) + 10px) 10px calc(var(--b) + 10px)}
-#perde.acik{background:none}
-#sap{position:fixed;left:50%;top:12%;width:min(84vw,340px);transform:translateX(-50%);pointer-events:none;animation:pat .16s ease-out}@keyframes pat{from{transform:translateX(-50%) scale(.3)}}
-#kart{width:100%;max-width:520px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--coal);border-radius:20px;padding:18px;border-top:6px solid var(--red)}
-@media(min-width:700px){#perde{align-items:center}#telsiz{top:20px}}
-#kart h2{margin:0 0 8px;font-size:31px;line-height:1}#kart p{margin:0 0 14px;font-size:17px}
-#kart button{width:100%;margin-top:9px;text-align:left;font-size:20px;line-height:1.15}#kart button.go{text-align:center}
-.arti{color:var(--gold);font:800 32px "Barlow Condensed",sans-serif}
-.sofor{display:flex;gap:12px;align-items:stretch}.sofor svg{width:116px;flex:none;border-radius:12px;background:#9fb6c9}
-.sofor blockquote{margin:0;background:#fff;color:#16181d;border-radius:12px;padding:10px 12px;flex:1;font-size:16px;display:flex;align-items:center}
-dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;background:var(--coal2);border-radius:12px;padding:9px 13px;font-size:16px}
-dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}
-.bilgi{display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#fff;color:#111;border-radius:9px;padding:5px 11px;font-weight:700}
-.sure{height:7px;background:#3b404c;border-radius:9px;margin:9px 0;overflow:hidden}.sure i{display:block;height:100%;background:var(--gold)}
-.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kart .uc button{text-align:center;padding:8px 4px;margin:0;min-height:62px;font-size:19px}
-.son{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}.son div{background:var(--coal2);border-radius:12px;padding:8px 4px;font-size:14px}.son b{display:block;font-size:30px;line-height:1.1}
-.poz{display:flex;gap:14px;align-items:center;margin-bottom:12px}.poz svg{width:104px;flex:none;border-radius:14px;background:#5c84a8}
-@media(max-height:480px){#telsiz{top:8px;max-width:440px}#telsiz p{min-height:0}#gorev{max-width:300px}#menu h1{font-size:54px}#menu p{display:none}}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--t) + 22px) 16px calc(var(--b) + 18px);background:linear-gradient(#0a142490,#0000 24%,#0000 62%,#0a0c12ee 82%);text-align:center;align-items:center}
+#menu h1{margin:0;font-size:clamp(48px,15vw,88px);line-height:.86;text-shadow:0 4px 0 #0006}#menu h1 span{display:block;font-size:.34em;letter-spacing:.02em;margin-top:8px}
+#menu>div{width:min(100%,520px)}#basla{width:100%;font-size:26px;min-height:60px}#garaj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}#garaj button{padding:9px 6px;background:#14161bd9;border:3px solid #0000;font-size:17px;line-height:1.1}#garaj button.on{border-color:var(--gold);background:#2a2d36}#garaj b{display:block}#garaj span{font:500 13px/1.2 Barlow,sans-serif;color:#cdd3de}
+#yukle{position:fixed;inset:0;background:#14161b;display:grid;place-content:center;text-align:center;font:800 26px "Barlow Condensed",sans-serif;z-index:5}#yukle i{display:block;width:220px;height:8px;border-radius:9px;margin-top:12px;background:linear-gradient(90deg,var(--red) calc(var(--p,0)*100%),#3b404c 0)}
+#buyuk{position:fixed;inset:0;z-index:3}#bh{width:100%;height:100%;touch-action:none;display:block}#hkapat{position:absolute;right:14px;top:calc(var(--t) + 14px)}#osm{position:absolute;left:10px;bottom:calc(var(--b) + 8px);background:#fffd;color:#111;font-size:13px;padding:2px 8px;border-radius:6px}
+#perde{position:fixed;inset:0;background:#080a0fb8;display:flex;align-items:flex-end;justify-content:center;padding:calc(var(--t) + 10px) 10px calc(var(--b) + 10px);z-index:2}#perde.acik{background:none}
+#kart{width:100%;max-width:520px;max-height:100%;overflow:auto;touch-action:pan-y;background:var(--coal);border-radius:20px;padding:18px;border-top:6px solid var(--red)}@media(min-width:700px){#perde:not(.acik){align-items:center}}
+#kart h2{margin:0 0 8px;font-size:30px;line-height:1.02}#kart p{margin:0 0 14px;font-size:17px}#kart button{width:100%;margin-top:9px;text-align:left;font-size:20px;line-height:1.15}#kart button.go{text-align:center}.arti{color:var(--gold);font:800 30px "Barlow Condensed",sans-serif}.bol{color:var(--gold);font:800 18px "Barlow Condensed",sans-serif}
+.sofor{display:flex;gap:12px;align-items:stretch}.sofor svg{width:108px;flex:none;border-radius:12px;background:#9fb6c9}.sofor blockquote{margin:0;background:#fff;color:#16181d;border-radius:12px;padding:10px 12px;flex:1;font-size:16px;display:flex;align-items:center}
+dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;background:var(--coal2);border-radius:12px;padding:9px 13px;font-size:16px}dt{color:#b9c0cf}dd{margin:0;text-align:right;font-weight:700}.bilgi{display:flex;justify-content:space-between;gap:10px;font-size:15px;background:#fff;color:#111;border-radius:9px;padding:5px 11px;font-weight:700}.sure{height:7px;background:#3b404c;border-radius:9px;margin:9px 0;overflow:hidden}.sure i{display:block;height:100%;background:var(--gold)}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kart .uc button{text-align:center;padding:8px 4px;margin:0;min-height:62px;font-size:19px}.son{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}.son div{background:var(--coal2);border-radius:12px;padding:8px 4px;font-size:14px}.son b{display:block;font-size:30px;line-height:1.1}
+.poz{display:flex;gap:14px;align-items:center;margin-bottom:10px}.poz svg{width:86px;flex:none;border-radius:14px;background:#5c84a8}
+#sap{position:fixed;left:50%;top:10%;width:min(84vw,340px);transform:translateX(-50%);pointer-events:none;animation:pat .16s ease-out}@keyframes pat{from{transform:translateX(-50%) scale(.3)}}
+@media(max-height:480px){#telsiz{top:8px;max-width:440px}#menu h1{font-size:44px}#garaj span{display:none}#konusma{min-height:0;max-width:640px}#gorev{max-width:300px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="hud" hidden>
-  <div id="skor"><span id="yuz"></span><div><div id="puan" class="num">0</div><div id="rutbe"></div></div></div>
-  <canvas id="map" width="208" height="208"></canvas>
-  <div id="yer"></div>
+  <div id="skor"><span id="yuz"></span><div><div id="puan" class="num">0</div><div id="rutbe"></div></div></div><div id="arti"></div>
+  <canvas id="map" width="224" height="224"></canvas><div id="yer"></div>
   <div id="gorev" hidden><b></b><span></span></div>
   <svg id="halka" viewBox="0 0 100 100" hidden><circle cx="50" cy="50" r="42" fill="none" stroke="#0008" stroke-width="13"/><circle id="dolu" cx="50" cy="50" r="42" fill="none" stroke="#ffc83d" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>
   <div id="uyari"></div>
   <div id="joy"><i></i></div>
   <div id="hiz" class="num"><span>0</span><small>km/s</small></div>
-  <div id="btns"><button id="ses">Ses açık</button><button id="siren">Siren</button></div>
-  <section id="telsiz" hidden><header><i></i><span>Merkezden anons</span></header><p></p><button>Anlaşıldı, gidiyorum</button></section>
+  <div id="btns"><button id="ses">Ses açık</button><button id="inbin">İn</button><button id="siren">Siren</button></div>
+  <section id="telsiz" class="alt-panel" hidden><b>Merkezden anons</b><p></p><div><button class="al">Gidiyorum</button><button class="gec alt">Geç</button></div></section>
+  <section id="konusma" class="alt-panel" hidden><span class="yz"></span><div><b></b><p></p></div><small>dokun</small></section>
 </div>
-<div id="menu"><h1>Yunus<br><span id="ad">Samet</span></h1><div><p>Elazığ sana emanet gakgoş. Telsizi dinle, kaçanı yakala, çevirmede bahanelere kanma.</p><button id="basla">Vardiyaya başla</button></div></div>
-<svg id="sap" viewBox="58 0 184 168" hidden aria-label="Şaplak"><path d="M150 4l22 30 40-24 4 36 50-10-20 33 50 16-46 18 26 32-48-4-6 34-40-22-26 24-22-28-42 22 0-36-52 4 28-32-50-16 48-18-24-34 52 10 4-36 34 24z" fill="#ffc83d" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><text x="150" y="102" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="56" fill="#d9152b" stroke="#fff" stroke-width="7" paint-order="stroke" transform="rotate(-6 150 90)">ŞAPLAK!</text></svg>
+<div id="menu"><h1>Yunus Samet<span>Elazığ: Emanet</span></h1><div><div id="garaj"></div><button id="basla">Göreve başla</button></div></div>
+<div id="buyuk" hidden><canvas id="bh"></canvas><button id="hkapat">Kapat</button><span id="osm">Harita verisi © OpenStreetMap katkıda bulunanlar</span></div>
+<svg id="sap" viewBox="34 0 232 170" hidden aria-label="Şaplak"><path d="M150 4l22 30 40-24 4 36 50-10-20 33 50 16-46 18 26 32-48-4-6 34-40-22-26 24-22-28-42 22 0-36-52 4 28-32-50-16 48-18-24-34 52 10 4-36 34 24z" fill="#ffc83d" stroke="#14161b" stroke-width="5" stroke-linejoin="round"/><text x="150" y="102" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="56" fill="#d9152b" stroke="#fff" stroke-width="7" paint-order="stroke" transform="rotate(-6 150 90)">ŞAPLAK!</text></svg>
 <div id="perde" hidden><div id="kart"></div></div>
+<div id="yukle">Elazığ kuruluyor<i></i></div>
 <script src="three.min.js"></script>
-<script src="metinler.js?v=3"></script>
-<script src="ses.js?v=3"></script>
-<script src="oyun.js?v=3"></script>
+<script src="GLTFLoader.js"></script>
+<script src="harita.js?v=6"></script>
+<script src="metinler.js?v=6"></script>
+<script src="hikaye.js?v=6"></script>
+<script src="ses.js?v=6"></script>
+<script src="dunya.js?v=6"></script>
+<script src="arac.js?v=6"></script>
+<script src="oyun.js?v=6"></script>
 </body>
 </html>
