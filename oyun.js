@@ -120,7 +120,7 @@ function trafikAdim(dt) {
 function carpAraba(a, s, ceza) { const R = AR().r + .92, sx = Math.sin(s.h), sz = Math.cos(s.h), uc = G.arac === 'motor' ? [0] : [-1.1, 1.1]; for (const q of [-1.25, 1.25]) for (const w of uc) { const ox = o.x + Math.sin(o.h) * w, oz = o.z + Math.cos(o.h) * w, ex = ox - s.x - sx * q, ez = oz - s.z - sz * q, e = Math.hypot(ex, ez) || 1; if (e < R) { const sert = Math.abs(o.v) > 9; o.x += ex / e * (R - e); o.z += ez / e * (R - e); vurus(ex / e, ez / e); s.v *= .3; if (sert && ceza && G.t - (a.vur ?? -9) > 2.5) { a.vur = G.t; puan(-ceza); uyari(pick(METIN.carpma)); sarsinti = .45; } } } }
 
 /* ---------- Oyuncu hareketi ---------- */
-let kamH = 0, kamR = 6, kamIlk = true;
+let kamH = 0, kamR = 6, kamIlk = true; const sik = { x: 0, z: 0, t: 0 };
 function oyuncuAdim(dt) {
   let gx = gir.x + (tus.ArrowRight || tus.KeyD ? 1 : 0) - (tus.ArrowLeft || tus.KeyA ? 1 : 0), gy = gir.y + (tus.ArrowUp || tus.KeyW ? 1 : 0) - (tus.ArrowDown || tus.KeyS ? 1 : 0); gx = clamp(gx, -1, 1); gy = clamp(gy, -1, 1);
   if (o.yaya) { const m = Math.min(1, Math.hypot(gx, gy)); if (m > .15) { const h = kamH - Math.atan2(gx, gy); o.h += clamp(aci(h - o.h) * 9, -9, 9) * dt; o.v = lerp(o.v, m > .8 ? 6.4 : m * 2.6, 1 - Math.exp(-7 * dt)); } else o.v = lerp(o.v, 0, 1 - Math.exp(-11 * dt)); o.x += Math.sin(o.h) * o.v * dt; o.z += Math.cos(o.h) * o.v * dt; cikar(o, .34); o.gaz = 0; o.dir = 0; if (o.v > .25) samet.yuru(o.v, dt); else samet.dur(G.t); samet.g.position.set(o.x, 0, o.z); samet.g.rotation.y = o.h; if (m > .15) kamH += aci(o.h - kamH) * Math.min(1, dt * .9) * (gy > -.3 ? 1 : 0); return; }
@@ -130,6 +130,8 @@ function oyuncuAdim(dt) {
   o.gaz = Math.max(0, gy); o.fren = gy < -.25 && o.v > 0; o.dir = lerp(o.dir, gx, 1 - Math.exp(-12 * dt)); o.h -= o.dir * T.don * Math.min(1, (Math.abs(o.v) + (G.arac === 'motor' ? 1.8 : .4)) / 4.5) * (1 - Math.abs(o.v) / (T.ust * 1.65)) * Math.sign(o.v || 1) * dt;
   o.x += Math.sin(o.h) * o.v * dt; o.z += Math.cos(o.h) * o.v * dt;
   if (G.arac === 'motor') cikar(o, T.r, vurus); else for (const w of [1.15, -1.15]) { const n = { x: o.x + Math.sin(o.h) * w, z: o.z + Math.cos(o.h) * w }, x = n.x, z = n.z; cikar(n, T.r, vurus); o.x += n.x - x; o.z += n.z - z; }
+  // sıkışan aracı kurtar: gaz varken 5 saniyede 3 metre gidemediyse yola al
+  if (Math.abs(gy) > .2 && Math.hypot(o.x - sik.x, o.z - sik.z) < 3) { if ((sik.t += dt) > 5) { const y = enYakinYol(o.x, o.z); o.x = y.x; o.z = y.z; o.h = Math.atan2(y.dx, y.dz); o.v = 0; sik.t = 0; uyari('Araç yola alındı', 2); } } else { sik.x = o.x; sik.z = o.z; sik.t = 0; }
   if (o.x < SX0 + 12 || o.x > SX1 - 12 || o.z < SZ0 + 12 || o.z > SZ1 - 12) { o.x = clamp(o.x, SX0 + 12, SX1 - 12); o.z = clamp(o.z, SZ0 + 12, SZ1 - 12); o.v *= .92; if (uyT <= 0) uyari('Görev bölgesinin sınırı'); }
 }
 
