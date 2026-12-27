@@ -14,7 +14,7 @@ Tarayıcıda oynanan 3D açık dünya devriye oyunu. Aile içi hediye; resmi bir
 - `arac.js`: arabalar
 - `oyun.js`: sürüş ve görevler
 - `ses.js`: motor sesi (hesapla üretilir)
-- `model/`: motor ve karakter modelleri (GLB)
+- `model/`: motor, araba ve karakter modelleri (GLB)
 
 Derleme yok. Yerelde denemek için klasörde `python3 -m http.server` çalıştır.
 

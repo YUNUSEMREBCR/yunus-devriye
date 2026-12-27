@@ -41,7 +41,17 @@ class Kahraman {
   }
 }
 const samet = new Kahraman();
-const ARABAM = { gumus: otomobil(OTO.gumus), turuncu: otomobil(OTO.turuncu) };
+// GLB araba: ön tekerler "Front?_Steering" içinde "…_Wheel", arkalar "Rear?_Wheel". Dosya gelmezse kodla çizilen araba kullanılır.
+function glbAraba(dosya, yedek, lamba) {
+  const g = new THREE.Group(); sahne.add(g); Object.assign(g, { teker: [], tepe: [], arkaIsik: SM(), onIsik: SM() });
+  glb.load(dosya, ({ scene: m }) => {
+    m.traverse(q => { if (!q.isMesh) return; const a = q.material; q.receiveShadow = true; q.castShadow = /metallic|tire|automotive/i.test(a.name); a.envMapIntensity = /metallic|glass/i.test(a.name) ? .95 : .6; if (/tail lamp/i.test(a.name)) { a.emissive.set(0xff1a10); g.arkaIsik = a; } if (/headlight/i.test(a.name)) { a.emissive.set(0xfff2d8); g.onIsik = a; } });
+    for (const t of ['FrontL', 'FrontR', 'RearL', 'RearR']) { const on = t[0] === 'F', w = m.getObjectByName(t + '_Wheel'); let y = m.getObjectByName(t + '_Steering'); if (!on) { y = new THREE.Group(); y.position.copy(w.position); w.parent.add(y); w.position.set(0, 0, 0); y.add(w); } y.on_ = on; g.teker.push(y); }
+    const lb = new THREE.Mesh(new THREE.SphereGeometry(.07, 20, 10, 0, 6.2832, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x1e4cb0 })); lb.scale.y = 1.25; lb.position.set(...lamba); g.add(m, lb); g.tepe = [lb];
+  }, undefined, () => { const y = otomobil(yedek); y.removeFromParent(); g.add(y); Object.assign(g, { teker: y.teker, tepe: y.tepe, arkaIsik: y.arkaIsik, onIsik: y.onIsik }); });
+  return g;
+}
+const ARABAM = { gumus: glbAraba('model/corolla_1999.glb', OTO.gumus, [-.32, 1.4, .05]), turuncu: otomobil(OTO.turuncu) };
 const ARACLAR = { motor: { ad: 'Yunus motoru', not: 'Çevik, dar sokağa girer', ust: 32, ivme: 14, don: 3.2, r: .55, kam: [5.0, 2.35], g: mot.g }, gumus: { ad: 'Gümüş emektar', not: '90\'lardan sivil ekip aracı', ust: 34, ivme: 9.5, don: 2.25, r: 1.0, kam: [7.0, 2.9], g: ARABAM.gumus }, turuncu: { ad: 'Turuncu hızlı', not: 'Yeni kasa, en yüksek hız', ust: 41, ivme: 12.5, don: 2.35, r: 1.0, kam: [7.0, 2.9], g: ARABAM.turuncu } };
 const mavi = new THREE.PointLight(0x3a72ff, 0, 30, 1.6); mavi.position.set(0, 2.4, 0); sahne.add(mavi);
 const far = new THREE.SpotLight(0xfff0d0, 0, 60, .55, .6, 1.1); sahne.add(far, far.target);
